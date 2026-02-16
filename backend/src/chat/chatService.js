@@ -26,16 +26,16 @@ class ChatService {
   }
 
   async getOrCreateConversation(userId, otherUserId) {
-    const blockedByOther = await this.prisma.blockedUser.findFirst({
-      where: {
-        userId: otherUserId,
-        blockedUserId: userId
-      }
-    });
+    // const blockedByOther = await this.prisma.blockedUser.findFirst({
+    //   where: {
+    //     userId: otherUserId,
+    //     blockedUserId: userId
+    //   }
+    // });
 
-    if (blockedByOther) {
-      throw new Error("You are blocked by this user");
-    }
+    // if (blockedByOther) {
+    //   throw new Error("You are blocked by this user");
+    // }
 
     let conversation = await this.prisma.conversation.findFirst({
       where: {
@@ -100,7 +100,12 @@ class ChatService {
     });
 
     if (recipientBlockedSender) {
-      throw new Error("Message failed. You are blocked by this user.");
+      // throw new Error("Message failed. You are blocked by this user.");
+          return {
+      blocked: true,
+      message: "You are blocked by this user.",
+      canSend: false
+    };
     }
     const message = await this.prisma.message.create({
       data: {
@@ -141,21 +146,27 @@ class ChatService {
         blockedUserId: blockedId
       }
     });
-
     if (existing) return existing;
-
-    return this.prisma.blockedUser.create({
+    const block = await this.prisma.blockedUser.create({
       data: { userId: blockerId, blockedUserId: blockedId }
     });
+    if (this.chatGateway) {
+      this.chatGateway.emitBlockEvent(blockerId, blockedId, 'blocked');
+    }
+    return block;
   }
 
-  async unblockUser(blockerId, blockedId) {
-    return this.prisma.blockedUser.deleteMany({
+ async unblockUser(blockerId, blockedId) {
+    const result = await this.prisma.blockedUser.deleteMany({
       where: {
         userId: blockerId,
         blockedUserId: blockedId
       }
     });
+    if (this.chatGateway) {
+      this.chatGateway.emitBlockEvent(blockerId, blockedId, 'unblocked');
+    }
+    return result;
   }
 
   async getBlockedUsers(userId) {
@@ -166,6 +177,34 @@ class ChatService {
       }
     });
   }
+  //siham
+      async getBlockStatus(userId, conversationId) {
+        const conversation = await this.prisma.conversation.findUnique({
+          where: { id: conversationId }
+        });
+        
+        if (!conversation) throw new Error("Conversation not found");
+        
+        const recipientId = conversation.user1Id === userId ? conversation.user2Id : conversation.user1Id;
+        const iBlockedThem = await this.prisma.blockedUser.findFirst({
+          where: {
+            userId: userId,
+            blockedUserId: recipientId
+          }
+        });
+            const theyBlockedMe = await this.prisma.blockedUser.findFirst({
+              where: {
+                userId: recipientId,
+                blockedUserId: userId
+              }
+            });
+            
+            return {
+              iBlockedThem: !!iBlockedThem,
+              theyBlockedMe: !!theyBlockedMe,
+              canSend: !iBlockedThem && !theyBlockedMe
+            };
+          }
 }
 
 module.exports = ChatService;
