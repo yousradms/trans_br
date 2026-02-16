@@ -4,7 +4,7 @@ import Logo from '../../Assets/images/logo.svg';
 import { useNavigate } from 'react-router-dom';
 
 // const navigate = useNavigate();
-export default function ChatHeader({navigate})
+export default function ChatHeader()
 {
     return(
       <>
@@ -19,7 +19,6 @@ export default function ChatHeader({navigate})
             src={Logo} 
             alt="Logo" 
             className="h-[40px] flex-1 lg:h-[60px] md:h-[50px]"
-            onClick={() => navigate("/")}
           />
       </div>
         {/* <div className="flex items-center justify-center py-4 py-3">

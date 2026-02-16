@@ -103,10 +103,22 @@ useEffect(() => {
         });
       }
     };
-
-    socket.on("message:new", handleNewMessage);
-    return () => socket.off("message:new");
-  }, [selectedConv]);
+    const handleBlockUpdate = async (data) => {
+      const { blockerId, blockedUserId, action } = data;
+      if (blockedUserId === user.id || blockerId === user.id) {
+        await fetchBlockedUsers();
+        if (selectedConv) {
+          await fetchBlockStatus(selectedConv.id);
+        }
+      }
+    };
+      socket.on("message:new", handleNewMessage);
+        socket.on("block:update", handleBlockUpdate);// siham
+    return () => {
+      socket.off("message:new", handleNewMessage);
+      socket.off("block:update", handleBlockUpdate); // siham
+    };
+  }, [selectedConv], user.id);
 
   const handleSend = async () => {
    
@@ -133,7 +145,7 @@ useEffect(() => {
 
   return (
     <div className="flex flex-col h-screen bg-[linear-gradient(to_bottom,#162D2A,#2F3A32,#3E2411)]">
-      <ChatHeader navigate={navigate}/>
+      <ChatHeader />
         <div className="flex flex-col md:flex-row flex-1 gap-2 p-2 min-h-0">
           <div className="hidden md:flex md:w-[30%] flex-col border border-[#FFFFFF1A] bg-[#1F2623] p-4 rounded-lg">
             <div className="flex gap-2 mb-4">
