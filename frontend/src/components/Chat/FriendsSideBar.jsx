@@ -21,7 +21,7 @@ export default function FriendsSideBar({selectedConv, conversations, user, handl
                     }`}
                   >
                     <img
-                      src="https://via.placeholder.com/40?text=Avatar"
+                      src="https://picsum.photos/200/300"
                       alt={friend.username}
                       className="w-[40px] h-[40px] rounded-full object-cover"
                     />

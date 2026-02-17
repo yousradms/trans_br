@@ -10,6 +10,12 @@ API.interceptors.request.use((config) => {
   return config;
 });
 
+
+export const getBlockStatus = async (convId) => {
+  const res = await API.get(`/chat/conversation/${convId}/block-status`);
+  return res.data;
+};
+
 export const getConversations = async () => {
   const res = await API.get("/chat/conversation");
   return res.data;

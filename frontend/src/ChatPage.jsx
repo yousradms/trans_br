@@ -18,18 +18,21 @@ import {
   sendMessage, 
   blockUser, 
   unblockUser, 
-  getBlockedUsers 
+  getBlockedUsers,
+  getBlockStatus
+
 } from "./api/chatApi";
 import { socket } from "./socket";
 import { useLocation } from 'react-router-dom';
 
-const ChatPage = () => {
+  const ChatPage = () => {
   const [conversations, setConversations] = useState([]);
   const [selectedConv, setSelectedConv] = useState(null);
   const [messages, setMessages] = useState([]);
   const [input, setInput] = useState("");
   const [blockedUsers, setBlockedUsers] = useState([]);
   const [sidebarView, setSidebarView] = useState("friends");
+  const [blockStatus, setBlockStatus] = useState(null);
 
   const location = useLocation();
   const user = JSON.parse(atob(localStorage.getItem("token").split('.')[1]));
@@ -38,6 +41,16 @@ const ChatPage = () => {
   );
 
   const isBlocked = otherUser && blockedUsers.some(b => b.blockedUser.id === otherUser.id);
+  const fetchBlockStatus = async (convId) => {
+    try {
+      const status = await getBlockStatus(convId);
+      setBlockStatus(status);
+    } catch (err) {
+      console.error("Failed to fetch block status:", err);
+      setBlockStatus(null);
+    }
+  };
+
 
   const fetchBlockedUsers = async () => {
     try {
@@ -53,6 +66,7 @@ const ChatPage = () => {
     try {
       const msgs = await getMessages(conv.id);
       setMessages(msgs);
+      await fetchBlockStatus(conv.id);
       socket.emit("join_chat", conv.id);
     } catch (err) {
       console.error("Failed to load messages:", err);
@@ -67,6 +81,9 @@ const ChatPage = () => {
         await unblockUser(targetId);
       }
       await fetchBlockedUsers();
+      if (selectedConv) {
+        await fetchBlockStatus(selectedConv.id);
+      }
     } catch (err) {
       console.error(`Failed to ${action} user:`, err);
       alert(`Cannot ${action} user at this time.`);
@@ -122,7 +139,7 @@ useEffect(() => {
 
   const handleSend = async () => {
    
-    if (!input.trim() || !selectedConv || isBlocked) return;
+    if (!input.trim() || !selectedConv || isBlocked || blockStatus?.theyBlockedMe) return;
     const currentInput = input;
     setInput("");
 
@@ -133,19 +150,25 @@ useEffect(() => {
         return [...prev, msg];
       });
     } catch (err) {
-      console.error("Failed to send message:", err);
+      // console.error("Failed to send message:", err);
       setInput(currentInput);
       alert(err.response?.data?.error || "Message failed. You might be blocked.");
     }
   };
+   const getInputPlaceholder = () => {
+    if (isBlocked) return "You have blocked this user";
+    if (blockStatus?.theyBlockedMe) return "You cannot send messages to this user";
+    return "Type a message...";
+    };
 
+  const isInputDisabled = isBlocked || blockStatus?.theyBlockedMe;
   const navigate = useNavigate();
 
 
 
   return (
     <div className="flex flex-col h-screen bg-[linear-gradient(to_bottom,#162D2A,#2F3A32,#3E2411)]">
-      <ChatHeader />
+      <ChatHeader navigate={navigate}/>
         <div className="flex flex-col md:flex-row flex-1 gap-2 p-2 min-h-0">
           <div className="hidden md:flex md:w-[30%] flex-col border border-[#FFFFFF1A] bg-[#1F2623] p-4 rounded-lg">
             <div className="flex gap-2 mb-4">

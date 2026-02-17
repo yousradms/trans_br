@@ -1,10 +1,8 @@
 import React from "react";
 import { MdArrowBack } from 'react-icons/md';
 import Logo from '../../Assets/images/logo.svg';
-import { useNavigate } from 'react-router-dom';
 
-// const navigate = useNavigate();
-export default function ChatHeader()
+export default function ChatHeader({navigate})
 {
     return(
       <>

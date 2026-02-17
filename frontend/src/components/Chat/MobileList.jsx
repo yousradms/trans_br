@@ -18,7 +18,7 @@ export default function MobileList({selectedConv, conversations, selectChat, use
                 }`}
                 >
                 <img 
-                    src="https://via.placeholder.com/50?text=Avatar" 
+                    src="https://picsum.photos/200/300" 
                     alt={friend.username}
                     className="w-full h-full object-cover"
                 />
