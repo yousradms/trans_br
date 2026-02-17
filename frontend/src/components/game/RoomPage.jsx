@@ -5,7 +5,7 @@ export default function RoomPage({ onSelectRoom }) {
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-black text-white p-8">
       {/* Titre fantaisie */}
-      <h1 className="relative mb-14 text-7xl font-extrabold tracking-widest uppercase">
+      <h1 className="relative text-7xl font-extrabold tracking-widest uppercase">
         <span
           className="absolute -inset-3 -skew-y-3
                      bg-gradient-to-r from-cyan-400 to-blue-600
