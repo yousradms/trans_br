@@ -1,6 +1,6 @@
 import Block from '../../Assets/images/Block.jpeg'
 
-export default function FriendsSideBar({selectedConv, conversations, user, handleBlockAction, selectChat, blockedUsers})
+export default function FriendsSideBar({selectedConv, conversations, user, selectChat, blockedUsers})
 {
     const isUserBlocked = (friendId) => {
         return blockedUsers.some(b => b.blockedUser.id === friendId);
@@ -35,20 +35,6 @@ export default function FriendsSideBar({selectedConv, conversations, user, handl
                         {friend.username}
                       </div>
                     </div>
-                    <button
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleBlockAction(friend.id, blocked ? "unblock" : "block");
-                      }}
-                      className={`px-3 py-1 rounded text-xs font-medium ${
-                        blocked 
-                          ? 'bg-green-600 hover:bg-green-700 text-white' 
-                          : 'bg-red-600 hover:bg-red-700 text-white'
-                      }`}
-                      title={blocked ? "Unblock user" : "Block user"}
-                    >
-                      {blocked ? "Unblock" : "Block"}
-                    </button>
                   </div>
                 );
               })

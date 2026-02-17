@@ -10,6 +10,7 @@ import FriendsSideBar from "./components/Chat/FriendsSideBar";
 import BlockSideBar from "./components/Chat/BlocksSideBar";
 import InputArea from "./components/Chat/MessageInput";
 import MobileList from "./components/Chat/MobileList";
+import Block from './Assets/images/Block.jpeg'
 
 
 import { 
@@ -189,6 +190,33 @@ useEffect(() => {
         />
         {/* CHAT AREA */}
         <div className="w-full md:w-[70%] flex flex-1 flex-col border border-[#FFFFFF1A] bg-[#1F2623] rounded-lg min-h-0">
+          {/* CHAT HEADER */}
+          {selectedConv && otherUser && (
+            <div className="flex items-center justify-between p-4 border-b border-[#FFFFFF1A]">
+              <div className="flex items-center gap-3">
+                <img
+                  src={isBlocked ? Block : "https://picsum.photos/40/40"}
+                  alt={otherUser.username}
+                  className="w-10 h-10 rounded-full object-cover"
+                />
+                <div>
+                  <p className="text-white font-semibold text-sm md:text-base">{otherUser.username}</p>
+                  {isBlocked && <p className="text-xs text-red-500">Blocked</p>}
+                </div>
+              </div>
+              <button
+                onClick={() => handleBlockAction(otherUser.id, isBlocked ? "unblock" : "block")}
+                className={`px-3 py-1 rounded text-xs font-medium ${
+                  isBlocked 
+                    ? 'bg-green-600 hover:bg-green-700 text-white' 
+                    : 'bg-red-600 hover:bg-red-700 text-white'
+                }`}
+              >
+                {isBlocked ? "Unblock" : "Block"}
+              </button>
+            </div>
+          )}
+          
           {/* MESSAGES AREA */}
           <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 min-h-0">
             {messages.map(msg => (
