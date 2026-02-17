@@ -181,6 +181,7 @@ useEffect(() => {
               />
           </div>
         <MobileList 
+          blockedUsers={blockedUsers}
           selectedConv={selectedConv}
           conversations={conversations}
           selectChat={selectChat}

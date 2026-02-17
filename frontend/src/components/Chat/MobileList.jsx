@@ -1,14 +1,19 @@
+import Block from '../../Assets/images/Block.jpeg'
 
-
-export default function MobileList({selectedConv, conversations, selectChat, user})
+export default function MobileList({selectedConv, conversations, selectChat, user, blockedUsers})
 {
+    const isUserBlocked = (friendId) => {
+        return blockedUsers.some(b => b.blockedUser.id === friendId);
+    };
+
     return (
         <div className="flex md:hidden overflow-x-auto p-3 border-1 border-[#FFFFFF1A] rounded-[60px] px-5">
         <div className="flex items-center gap-3 min-w-min">
             {conversations.map(conv => {
             const friend = conv.user1.id === user.id ? conv.user2 : conv.user1;
             const isSelected = selectedConv?.id === conv.id;
-            
+            const blocked = isUserBlocked(friend.id);
+
             return (
                 <button
                 key={conv.id}
@@ -18,7 +23,7 @@ export default function MobileList({selectedConv, conversations, selectChat, use
                 }`}
                 >
                 <img 
-                    src="https://picsum.photos/200/300"
+                    src={blocked ? Block : "https://picsum.photos/200/300"}
                     alt={friend.username}
                     className="w-full h-full object-cover"
                 />
