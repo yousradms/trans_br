@@ -171,32 +171,14 @@ useEffect(() => {
       <ChatHeader navigate={navigate}/>
         <div className="flex flex-col md:flex-row flex-1 gap-2 p-2 min-h-0">
           <div className="hidden md:flex md:w-[30%] flex-col border border-[#FFFFFF1A] bg-[#1F2623] p-4 rounded-lg">
-            <div className="flex gap-2 mb-4">
-                <SideBarButton
-                      value={sidebarView}
-                      ButtonType={"friends"}
-                      changeView={() => {setSidebarView("friends")}}
-                  />
-                <SideBarButton
-                    value={sidebarView}
-                    ButtonType={"blocked"}
-                    changeView={() => {setSidebarView("blocked")}}
-                    />
-            </div>
-              {sidebarView === "friends" && 
-                  <FriendsSideBar 
-                      selectChat={selectChat}
-                      selectedConv={selectedConv}
-                      conversations={conversations}
-                      user={user}
-                      handleBlockAction={handleBlockAction}
-                  />}                
-              {sidebarView === "blocked" && 
-                  <BlockSideBar 
-                      blockedUsers={blockedUsers}
-                      handleBlockAction={handleBlockAction}
-                  />
-              }
+              <FriendsSideBar 
+                  selectChat={selectChat}
+                  selectedConv={selectedConv}
+                  conversations={conversations}
+                  user={user}
+                  handleBlockAction={handleBlockAction}
+                  blockedUsers={blockedUsers}
+              />
           </div>
         <MobileList 
           selectedConv={selectedConv}

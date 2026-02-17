@@ -1,27 +1,32 @@
-import { MdBlock } from 'react-icons/md';
+import Block from '../../Assets/images/Block.jpeg'
 
-
-
-export default function FriendsSideBar({selectedConv, conversations, user, handleBlockAction, selectChat})
+export default function FriendsSideBar({selectedConv, conversations, user, handleBlockAction, selectChat, blockedUsers})
 {
+    const isUserBlocked = (friendId) => {
+        return blockedUsers.some(b => b.blockedUser.id === friendId);
+    };
+
     return(
         <div className="flex flex-col gap-3">
             {conversations.length !== 0 && (
               conversations.map(conv => {
                 const friend = conv.user1.id === user.id ? conv.user2 : conv.user1;
                 const isSelected = selectedConv?.id === conv.id;
+                const blocked = isUserBlocked(friend.id);
                 return (
                   <div
                     key={conv.id}
                     onClick={() => selectChat(conv)}
-                    className={`flex items-center gap-3 p-2 border-1 lg:p-4  ${
+                    className={`flex items-center gap-3 p-2 border-1 lg:p-4 ${
+                      blocked ? 'opacity-50' : ''
+                    } ${
                       isSelected 
                         ? 'bg-[#2F3A32]' 
                         : 'bg-[#1F2623]'
                     }`}
                   >
                     <img
-                      src="https://picsum.photos/200/300"
+                      src={blocked ? Block : "https://picsum.photos/200/300"}
                       alt={friend.username}
                       className="w-[40px] h-[40px] rounded-full object-cover"
                     />
@@ -33,10 +38,16 @@ export default function FriendsSideBar({selectedConv, conversations, user, handl
                     <button
                       onClick={(e) => {
                         e.stopPropagation();
-                        handleBlockAction(friend.id, "block");
+                        handleBlockAction(friend.id, blocked ? "unblock" : "block");
                       }}
+                      className={`px-3 py-1 rounded text-xs font-medium ${
+                        blocked 
+                          ? 'bg-green-600 hover:bg-green-700 text-white' 
+                          : 'bg-red-600 hover:bg-red-700 text-white'
+                      }`}
+                      title={blocked ? "Unblock user" : "Block user"}
                     >
-                      <MdBlock size={18} color="#B0B0B0" />
+                      {blocked ? "Unblock" : "Block"}
                     </button>
                   </div>
                 );

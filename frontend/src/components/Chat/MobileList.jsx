@@ -18,7 +18,7 @@ export default function MobileList({selectedConv, conversations, selectChat, use
                 }`}
                 >
                 <img 
-                    src="https://picsum.photos/200/300" 
+                    src="https://picsum.photos/200/300"
                     alt={friend.username}
                     className="w-full h-full object-cover"
                 />
