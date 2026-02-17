@@ -190,7 +190,7 @@ useEffect(() => {
         {/* CHAT AREA */}
         <div className="w-full md:w-[70%] flex flex-1 flex-col border border-[#FFFFFF1A] bg-[#1F2623] rounded-lg min-h-0">
           {/* MESSAGES AREA */}
-          <div className="flex-1 overflow-y-auto p-4 flex flex-col-reverse gap-3 min-h-0">
+          <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-3 min-h-0">
             {messages.map(msg => (
               <div key={msg.id} className={`flex ${msg.senderId === user.id ? 'justify-end' : 'justify-start'} px-2`}>
                 <div className={`px-4 py-2 rounded-xl break-words whitespace-pre-wrap ${
@@ -203,11 +203,12 @@ useEffect(() => {
               </div>
             ))}
           </div>
-            <InputArea
-              input={input}
-              handleSend={handleSend}
-              setInput={setInput}
-            />
+            {!isInputDisabled && (
+              <InputArea
+                input={input}
+                handleSend={handleSend}
+                setInput={setInput}
+            />)}
         </div>
 
         </div>

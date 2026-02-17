@@ -2,12 +2,13 @@ import { MdSend } from 'react-icons/md';
 
 
 
-export default function InputArea({input, handleSend, setInput })
+export default function InputArea({input, handleSend, setInput, isBlock })
 {
     return(
         <div className="sticky bottom-0 z-10 border-t border-[#FFFFFF1A] bg-[#1F2623] p-4">
           <div className="flex items-center gap-2">
             <input
+              disabled={isBlock}
               type="text"
               value={input}
               onChange={(e) => {
