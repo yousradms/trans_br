@@ -304,7 +304,7 @@ class GameEngine {
         }
         this.endGame(winnerId, isAiRoom, roomClients, roomId);
       }
-    }, 5000);
+    }, 30000);
   }
   startGame() {
     this.state.status = GameStatus.RUNNING;
