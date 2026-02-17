@@ -231,12 +231,11 @@ useEffect(() => {
               </div>
             ))}
           </div>
-            {!isInputDisabled && (
               <InputArea
                 input={input}
                 handleSend={handleSend}
                 setInput={setInput}
-            />)}
+            />
         </div>
 
         </div>
