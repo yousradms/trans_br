@@ -42,7 +42,7 @@ function PendingView({ onBack, pendingReqs, Accept }) {
                 </p>
               </div>
               <div className="flex gap-2">
-                <button onClick={() => Accept(request.id)}
+                <button onClick={Accept(request.id)}
                         className='flex items-center justify-center w-[40px] h-[40px] rounded-full bg-green-600/20 hover:bg-green-600/40 border border-green-500/30 hover:border-green-500/60 transition-all duration-200'>
                   <MdCheck size={24} className="text-green-500"/>
                 </button>

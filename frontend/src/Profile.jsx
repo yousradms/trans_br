@@ -18,7 +18,7 @@ import FiendsList from "./components/Profile/Friends";
 import { mockFriendsData, mockPendingData } from "./components/Profile/mockFriends";
 import Statistics from "./components/Profile/Statistics";
 import { MdOutlineCancel } from "react-icons/md";
-
+import AdminDashboard from "./AdminDashboard"
 
 function Profile() {
   const urlme = `${API_BASE_URL}/users/me`;
@@ -400,7 +400,8 @@ const handleSave = async () => {
           {isLoading && <Loading />}
           
           {/* Header */}
-          <ProfileHeader  
+          <ProfileHeader
+            isAdmin={userData.role === "admin"}
             handlleLogout={handleLogout}
             userAvatar={`https://localhost:8443${userData.avatar}`}
           />
@@ -421,8 +422,6 @@ const handleSave = async () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  
-                  {/* Edit button */}
                   <button 
                     onClick={() => setActiveView("Edit")}
                     className="cursor-pointer absolute bottom-0 right-0 bg-[#B6410F] hover:bg-[#D4A574] rounded-full w-[50px] h-[50px] flex items-center justify-center border-[2px] border-[#3E2411] transition-all active:scale-95"
@@ -431,7 +430,6 @@ const handleSave = async () => {
                   </button>
                 </div>
 
-                {/* Username */}
                 <div className="text-center">
                   <div className="text-white text-[28px] lg:text-[32px] font-bold tracking-[1px]">
                     {userData.username}
@@ -441,8 +439,10 @@ const handleSave = async () => {
                   </div>
                 </div>
               </div>
-
+              {userData.role === "admin" 
+                      && <AdminDashboard />}
               {/* Search Bar */}
+              {userData.role !== "admin" && (
               <div className="w-full">
                 <SearchBar 
                   query={query}
@@ -451,7 +451,7 @@ const handleSave = async () => {
                   searchReqs={searchReqs}
                 />
               </div>
-
+              )}
               {/* Search Results - Mobile Only */}
               {searchReqs.length > 0 && (
                 <div className="lg:hidden w-full bg-white/10 rounded-[15px] p-[15px]">
@@ -496,9 +496,9 @@ const handleSave = async () => {
             <div className="flex flex-col gap-[30px]">
               
               {/* Tab Buttons - Always at top on lg */}
-              <div className="w-full">
+              {userData.role !== "admin" &&<div className="w-full">
                 <TabButtons onSelectView={setActiveView} />
-              </div>
+              </div>}
 
               {/* Tab Content - Display Inline */}
               <div className="flex flex-col gap-[20px]">

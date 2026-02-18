@@ -3,14 +3,14 @@ import ProfileDropdown from './ProfileDropdown'
 import { MdArrowBack } from 'react-icons/md';
 import Logo from '../../Assets/images/Logo.svg'
 
-export default function ProfileHeader({userAvatar, handlleLogout, onBack})
+export default function ProfileHeader({isAdmin, userAvatar, handlleLogout, onBack})
 {
     //DropDown state;
     const [isDropdownOpen, setisDropdownOpen] = useState(false);
     return(
 
         //This is for the search Bar !!
-
+        
         <header className="flex justify-between items-center  w-full h-[60px] py-[8px] px-[12px] lg:h-[100px]">
             <button
                 onClick={onBack}
@@ -21,7 +21,6 @@ export default function ProfileHeader({userAvatar, handlleLogout, onBack})
             <div className='pt-[30px] lg:pt-[50px] text-[#F0F0F0] lg:text-[50px] text-[20px] font-semibold tracking-tight'>
                 My Profile
             </div>
-
             {/* drop Down */}
             <div className='relative'>
                 <button type='button'
@@ -35,7 +34,9 @@ export default function ProfileHeader({userAvatar, handlleLogout, onBack})
                 </button>
 
                         {isDropdownOpen && (
-                                <ProfileDropdown handleLogout={handlleLogout}/>
+                                <ProfileDropdown 
+                                    isAdmin={isAdmin}
+                                    handleLogout={handlleLogout}/>
                             )
                         }
             </div>

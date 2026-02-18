@@ -1,7 +1,7 @@
 import { API_BASE_URL } from './config';
 import {useEffect, useState} from "react"
 import {Link, useNavigate} from 'react-router-dom'
-
+import Loading from './Loading';
 function AdminDashboard()
 {
     const [isAdmin, setIsAdmin] = useState(false);
@@ -45,11 +45,7 @@ function AdminDashboard()
     }, []);
     
     if (isLoading) {
-        return (
-            <div>
-                <h1>Loading...</h1>
-            </div>
-        )
+            <Loading />
     }
     
     if (!isAdmin) {
@@ -64,15 +60,15 @@ function AdminDashboard()
     
     return (
         <div>
-            <h1>Admin Dashboard</h1>
-            <p>Welcome, Admin!</p>
+            <h1 className='text-[#D89F75] w-full text-center text-bold text-[28px] border-b-1 border-w-[30%] '>Manage Users</h1>
+            {/* <p>Welcome, Admin!</p>
             <Link to="/admin/users">
                 <button>Manage Users</button>
             </Link>
             <br/>
             <Link to="/profile">
                 <button>Back to Profile</button>
-            </Link>
+            </Link> */}
         </div>
     );
 }
