@@ -63,7 +63,7 @@ function Login() {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(formData),
-          });
+          }).catch(() => { console.log("SOMETHING WENT WRONG...")});
     
           const data = await resp.json(); 
     

@@ -85,7 +85,9 @@ fastify.post("/login", async function (request, reply) {
             where: { username: username }
         });
         if (!user || !(await bcrypt.compare(password, user.password))) {
-            return reply.status(401).send({ error: "Invalid username or password" });
+            // console.log(" awiliii1");
+            reply.status(401).send({ error: "Invalid username or password" });
+            return;
         }
         const token = fastify.jwt.sign({
             id: user.id,
