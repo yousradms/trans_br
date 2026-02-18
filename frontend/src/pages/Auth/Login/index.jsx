@@ -1,34 +1,28 @@
-// import Logo from '../../components/UI/Logo';
-// import LoginForm from './LoginForm';
-// import RedirectionLine from '../../components/Auth/RedirectionLine';
-// import SocialButton from '../../component/ui/SocialButton';
-// import PrivacyPolicy from '../../component/ui/PrivacyPolicy';
-
-import Logo from '../../../components/Auth/Logo';
-import LoginForm from './Form';
-import RedirectionLine from '../../../components/Auth/RedirectionLine'
-import Google from '../../../components/Auth/Google'
-import PrivacyPolicy from '../../../components/UI/PrivacyPolicy'
+import { API_BASE_URL } from '../../../config';
+import { useState } from "react";
+import { useNavigate } from 'react-router-dom';
+import { useTranslation } from "react-i18next";
 import Language from '../../../components/UI/Languages';
-export default function Login({ isAdmin = false }){
+import Logo from '../../../components/Auth/Logo';
+import RedirectionLine from '../../../components/Auth/RedirectionLine';
+import PrivacyPolicy from '../../../components/UI/PrivacyPolicy';
+import LoginForm from './Form';
 
-
+export default function Login({ isAdmin = false }) {
+    const { t } = useTranslation();
     return(
-        <div className='relative min-h-screen bg-[linear-gradient(to_bottom,#162D2A,#2F3A32,#3E2411)] flex
-                        justify-center items-center ' >
+        <div className='relative min-h-screen bg-[#111115] flex justify-center items-center'>
             <Language/>
-            <div className=' 
-                            max-w-md w-full
-                            bg-[#18181C]/100 space-y-9 px-4
-                            rounded-4xl border-1 border-[#3D3229] '>
+            <div className='max-w-md w-full bg-[#18181C]/100 space-y-9 px-4 rounded-4xl border-1 border-[#3D3229]'>
                 <Logo/>
                 <LoginForm isAdminLogin={isAdmin}/>
-                <RedirectionLine text="new Here ?" link="/signUp" linkText="create new account"/>
-                {/* <SocialButton/> */}
-                <Google />
-                <PrivacyPolicy/>
+                <RedirectionLine 
+                    text={t("login.newHere")} 
+                    link="/signup" 
+                    linkText={t("login.createAccount")}
+                />
+                <PrivacyPolicy text={t("login.privacy")} />
             </div>
         </div>
     );
-
 }
