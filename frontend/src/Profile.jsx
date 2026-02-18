@@ -34,7 +34,7 @@ function Profile() {
   const [error, setError] = useState(null);
   const [matchData, setMatchData] = useState(null);
   const navigate = useNavigate();
-  const [activeView, setActiveView] = useState("profile"); 
+  const [activeView, setActiveView] = useState("profile");
   const [isLoading, setIsLoading] = useState(false);
 
 const fetchStates = async (userId) => {
@@ -528,6 +528,27 @@ const handleSave = async () => {
                         ))}
                       </div>
                     )}
+                  </div>
+                )}
+
+                {activeView === "statistics" && (
+                  <div className="flex flex-col gap-[15px]">
+                    <h2 className="text-white text-[24px] font-semibold">Statistics</h2>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-[15px]">
+                      <div className="flex flex-col items-center p-[20px] bg-[#1F2623] border border-[#FFFFFF1A] rounded-[12px]">
+                        <p className="text-[#B0B0B0] text-sm mb-[10px]">Total Wins</p>
+                        <p className="text-white text-[32px] font-bold text-green-400">{matchData?.stats?.totalWins || 0}</p>
+                      </div>
+                      <div className="flex flex-col items-center p-[20px] bg-[#1F2623] border border-[#FFFFFF1A] rounded-[12px]">
+                        <p className="text-[#B0B0B0] text-sm mb-[10px]">Total Losses</p>
+                        <p className="text-white text-[32px] font-bold text-red-400">{matchData?.stats?.totalLosses || 0}</p>
+                      </div>
+                      <div className="flex flex-col items-center p-[20px] bg-[#1F2623] border border-[#FFFFFF1A] rounded-[12px]">
+                        <p className="text-[#B0B0B0] text-sm mb-[10px]">Win Rate</p>
+                        <p className="text-white text-[32px] font-bold">{matchData?.stats?.winRate || 0}%</p>
+                      </div>
+                    </div>
+                    <h2 className="text-white text-[24px] font-semibold">Match History</h2>
                   </div>
                 )}
 

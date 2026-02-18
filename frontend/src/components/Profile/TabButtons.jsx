@@ -18,7 +18,7 @@ function TabButtons({ onSelectView }) {
         Requests
       </button>
     <button
-        onClick={() => onSelectView("Statistics")}
+        onClick={() => onSelectView("statistics")}
         className="px-[16px] py-[12px] bg-gradient-to-r from-[#2F3A32] to-[#3E2411] border-b-[3px] border-[#FFFFFF26] rounded-[12px] text-white font-semibold text-[16px] hover:border-[#FFFFFF4D] transition-all duration-200 active:scale-95"
       >
         Statistics
