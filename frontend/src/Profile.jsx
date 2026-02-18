@@ -290,47 +290,6 @@ useEffect(() => {
     }, []);
 
 if (!userData) return <Loading />;
-  // Conditional rendering based on activeView state
-  if (activeView === "friends") {
-    return (
-      <FriendsView
-        onBack={() => setActiveView("profile")}
-        Friends={friends}
-        onChat={startChatWith}
-      />
-    );
-  }
-  // if (activeView === "edit") {
-  //   return (
-  //     <EditView
-  //       onBack={() => setActiveView("profile")}
-  //       setUpdatedData={setUpdatedData}
-  //       handleSave={handleSave}
-  //       // Friends={friends}
-  //       // onChat={startChatWith}
-  //     />
-  //   );
-  // }
-    // Conditional rendering based on activeView state
-  if (activeView === "Statistics") {
-    return (
-      <Statistics
-        onBack={() => setActiveView("profile")}
-        matchData={matchData}
-        // Statistics={mockStatistics}
-      />
-    );
-  }
-
-  if (activeView === "pending") {
-    return (
-      <PendingView
-        Accept={handleAccept}
-        onBack={() => setActiveView("profile")}
-        pendingReqs={pendingReqs}
-      />
-    );
-  }
 
   //Save Button
 const handleSave = async () => {
@@ -422,6 +381,8 @@ const handleSave = async () => {
                       className="w-full h-full object-cover"
                     />
                   </div>
+                  
+                  {/* Edit button */}
                   <button 
                     onClick={() => setActiveView("Edit")}
                     className="cursor-pointer absolute bottom-0 right-0 bg-[#B6410F] hover:bg-[#D4A574] rounded-full w-[50px] h-[50px] flex items-center justify-center border-[2px] border-[#3E2411] transition-all active:scale-95"
@@ -430,6 +391,7 @@ const handleSave = async () => {
                   </button>
                 </div>
 
+                {/* Username */}
                 <div className="text-center">
                   <div className="text-white text-[28px] lg:text-[32px] font-bold tracking-[1px]">
                     {userData.username}
@@ -440,7 +402,7 @@ const handleSave = async () => {
                 </div>
               </div>
               {userData.role === "admin" 
-                      && <AdminDashboard />}
+                  && <AdminDashboard />}
               {/* Search Bar */}
               {userData.role !== "admin" && (
               <div className="w-full">
@@ -499,11 +461,8 @@ const handleSave = async () => {
               {userData.role !== "admin" &&<div className="w-full">
                 <TabButtons onSelectView={setActiveView} />
               </div>}
-
-              {/* Tab Content - Display Inline */}
-              <div className="flex flex-col gap-[20px]">
-                
-                {/* Friends View */}
+              
+              <div className="flex-1 w-full overflow-y-auto">
                 {activeView === "friends" && (
                   <div className="flex flex-col gap-[15px]">
                     <h2 className="text-white text-[24px] font-semibold">Friends ({friends.length})</h2>
@@ -535,8 +494,7 @@ const handleSave = async () => {
                     </div>
                   </div>
                 )}
-
-                {/* Pending Requests View */}
+                
                 {activeView === "pending" && (
                   <div className="flex flex-col gap-[15px]">
                     <h2 className="text-white text-[24px] font-semibold">Pending Requests ({pendingReqs.length})</h2>
@@ -572,7 +530,7 @@ const handleSave = async () => {
                     )}
                   </div>
                 )}
-                {/* Profile View (Default) */}
+
                 {activeView === "profile" && (
                   <div className="flex flex-col gap-[30px]">
                     {/* Search Results - Desktop */}
