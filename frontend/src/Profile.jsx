@@ -548,7 +548,7 @@ const handleSave = async () => {
                         <p className="text-white text-[32px] font-bold">{matchData?.stats?.winRate || 0}%</p>
                       </div>
                     </div>
-                    <h2 className="text-white text-[24px] font-semibold">Match History</h2>
+                    <h2 className="text-white text-[24px] font-semibold">Match History </h2>
                   </div>
                 )}
 

@@ -5,7 +5,6 @@ export default function FriendsSideBar({selectedConv, conversations, user, selec
     const isUserBlocked = (friendId) => {
         return blockedUsers.some(b => b.blockedUser.id === friendId);
     };
-
     return(
         <div className="flex flex-col gap-3">
             {conversations.length !== 0 && (
@@ -26,7 +25,7 @@ export default function FriendsSideBar({selectedConv, conversations, user, selec
                     }`}
                   >
                     <img
-                      src={blocked ? Block : "https://picsum.photos/200/300"}
+                      src={blocked ? Block : friend.avatar ? `https://localhost:8443${friend.avatar}` : Block}
                       alt={friend.username}
                       className="w-[40px] h-[40px] rounded-full object-cover"
                     />

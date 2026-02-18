@@ -1,10 +1,19 @@
 import { Link } from 'react-router-dom';
 import Logo from './components/Auth/Logo';
+import { MdArrowBack } from 'react-icons/md';
+import { useNavigate } from 'react-router-dom';
 
 function TermsOfService() {
+    const navigate = useNavigate();
     return (
                      <div className='relative min-h-screen bg-[linear-gradient(to_bottom,#162D2A,#2F3A32,#3E2411)] flex justify-center items-center'>
                          <div className="max-w-md w-full bg-[#1F1A1F] space-y-9 px-4 py-2 rounded-4xl border-1 border-[#3D3229]">
+                             <button  className="inline-flex items-center justify-center w-[40px] h-[40px] rounded-full hover:bg-[#2F3A32] transition-colors text-[#B6410F] hover:text-[#D4A574]"
+                             onClick={() => navigate(-1)}
+                             >
+                                        
+                                <MdArrowBack size={24} />
+                             </button>
                              <Logo />
                              <div className='text-[#E5E5E5]'>
                                  <p className='text-[32px] md:text-[36px]  text-white font-bold text-center mb-9'>
