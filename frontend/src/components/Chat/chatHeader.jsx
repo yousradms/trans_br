@@ -1,6 +1,6 @@
 import React from "react";
 import { MdArrowBack } from 'react-icons/md';
-import Logo from '../../Assets/images/logo.svg';
+import Logo from '../../Assets/images/Logo.svg';
 
 export default function ChatHeader({navigate})
 {

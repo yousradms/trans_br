@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState, useCallback } from "react";
-import Logo from './Assets/images/logo.svg'
+import Logo from './Assets/images/Logo.svg'
 import { MdBlock } from 'react-icons/md';
 import { MdSend } from 'react-icons/md';
 import { useNavigate } from 'react-router-dom';

@@ -1,4 +1,4 @@
-import LogoSvg from '../../Assets/images/logo.svg';
+import LogoSvg from '../../Assets/images/Logo.svg';
 import clsx from 'clsx'
 
 export default function Logo({variant = 'navbar' })

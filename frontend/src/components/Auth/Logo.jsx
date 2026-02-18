@@ -1,4 +1,4 @@
-import LogoSvg from '../../Assets/images/logo.svg';
+import LogoSvg from '../../Assets/images/Logo.svg';
 
 
 export default function Logo(){

@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import ProfileDropdown from './ProfileDropdown'
 import { MdArrowBack } from 'react-icons/md';
-import Logo from '../../Assets/images/logo.svg'
+import Logo from '../../Assets/images/Logo.svg'
 
 export default function ProfileHeader({userAvatar, handlleLogout, onBack})
 {
